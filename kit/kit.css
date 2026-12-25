@@ -1,0 +1,15 @@
+@font-face { font-family: 'Noto SC'; font-weight: 100 900; src: url('./NotoSansSC-subset.woff2') format('woff2'); }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 12.5pt/1.85 'Zen Kaku Gothic New', Arial, sans-serif; color: #16211f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 15mm 16mm 13mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; gap: 5mm; } .page:last-child { break-after: auto; }
+h1, h2, h3 { font-family: 'Kaisei Tokumin', serif; font-weight: 700; line-height: 1.5; } h1 { font-size: 25pt; } h2 { font-size: 15pt; } h3 { font-size: 12.5pt; }
+rt { font-size: 0.5em; font-family: 'Zen Kaku Gothic New'; font-weight: 400; } .en { color: #465552; font: 400 10.5pt/1.5 'Zen Kaku Gothic New'; }
+.head { border-left: 7mm solid var(--c); padding-left: 5mm; margin-left: -16mm; } .foot { margin-top: auto; font-size: 10pt; color: #465552; line-height: 1.5; }
+ol { padding-left: 7mm; } li::marker { font-weight: 700; color: var(--c); } li { padding-left: 1mm; } ul { padding-left: 5mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; } .ask { border: 0.6mm solid var(--c); padding: 2.5mm 5mm; } .box { background: #edf1f0; padding: 3mm 5mm; }
+table { border-collapse: collapse; width: 100%; } td, th { border: 0.25mm solid #6d7d79; text-align: center; font-weight: 400; } th { font-size: 10pt; } .rowh { text-align: left; padding: 0 2mm; white-space: nowrap; width: 32mm; }
+.drops, .casts { table-layout: fixed; } .drops td { height: 15mm; } .casts td { height: 11mm; } .casts th { font-size: 7pt; line-height: 1.7; } .casts .rowh { font-size: 10pt; width: 24mm; } .grid td { width: 10mm; height: 10mm; } .grid { width: auto; } .rolls { font-size: 11pt; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.cover { padding: 0; gap: 0; } .cover .art { background: #0f2136; height: 142mm; border: solid #1b3a5b; border-width: 8mm 8mm 0; } .cover .art svg { width: 100%; height: 100%; } .cover .in { padding: 7mm 16mm 12mm; display: flex; flex-direction: column; gap: 4mm; flex: 1; } .cover h1 { font-size: 31pt; line-height: 1.35; }
+.menu { display: grid; gap: 2.2mm; } .menu div { border-left: 4mm solid var(--c); padding-left: 4mm; line-height: 1.7; }
+.zh { font: 400 10.8pt/1.72 'Noto SC', sans-serif; } .zh h1, .zh h2 { font-family: 'Noto SC'; } .zh h1 { font-size: 21pt; } .zh h2 { font-size: 13pt; } .zh.page { gap: 3.4mm; }
