@@ -8,6 +8,8 @@ A browser museum of living mathematical worlds. Three rooms, each with Play, Und
 | The Information Laboratory | How do information, surprise, uncertainty and meaning differ? | Entropy, noisy channel, joint distributions, estimator bias, entropy versus usefulness |
 | The Evolution of Exploration | Why can exploring worse-looking options pay off? | Greedy, epsilon-greedy, UCB, Thompson Sampling in steady, flipping and drifting worlds |
 
+**[Visit the museum online](https://stardatacraft.github.io/infinite-science-museum/)** · **[Print the paper kit (PDF)](https://stardatacraft.github.io/infinite-science-museum/museum-at-home.pdf)**
+
 ## Three ways in
 
 | Form | File | Good for |
