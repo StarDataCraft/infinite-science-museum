@@ -56,6 +56,10 @@ To use a browser that is already installed: `CHROMIUM=/path/to/chrome npm run te
 | `tests`, `e2e` | Unit and browser tests |
 | `docs` | Validation report, measured results, roadmap, Chinese summary |
 
+## Explanations
+
+Understand mode holds a five-step explanation per room (`src/content/story.ts`) that starts from an everyday example and ends with the formula read as a sentence. Its figures are computed in `src/content/storyData.ts`, and `tests/story.test.ts` checks every number it states.
+
 ## Reproduce an experiment
 
 Every CSV and JSON export carries the software version, method, full configuration, random generator and all seeds. In the notebook, "Load these settings" restores a configuration. `trialsJob`, `ftleJob`, `samplingJob` and the other jobs in `src/models` accept the same configuration in a script.

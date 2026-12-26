@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXHIBITS } from '../src/content';
+import { STORIES } from '../src/content/story';
 import { outcome, type Bi, type Challenge, type Inquiry, type Outcome } from '../src/content/types';
 import { plainText, reading } from '../src/content/ruby';
 import { defaults } from '../src/engine/params';
@@ -63,12 +64,12 @@ describe('Japanese text', () => {
     if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['before', 'after'].includes(k)) walk(x, f, `${path}/${k}`);
   };
   it('exists for every piece of text', () => { walk(EXHIBITS, (b, p) => { expect(b.en.trim(), p).not.toBe(''); expect(b.ja.trim(), p).not.toBe(''); }); });
-  it('and Chinese exists everywhere, with no kana or furigana markup left in it', () => { walk(EXHIBITS, (b, p) => { expect(b.zh.trim(), p).not.toBe(''); expect(b.zh, p).not.toMatch(/[\u3040-\u30ff{}|]/); }); });
+  it('and Chinese exists everywhere, with no kana or furigana markup left in it', () => { walk({ EXHIBITS, STORIES }, (b, p) => { expect(b.zh.trim(), p).not.toBe(''); expect(b.zh, p).not.toMatch(/[\u3040-\u30ff{}|]/); }); });
   it('Chinese and English quote the same numbers', () => {
     // Numbers written with digits must agree, so that a translation cannot change a claim.
     const nums = (s: string) => (plainText(s).match(/\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n, i, a) => (n > 12 || !Number.isInteger(n)) && a.indexOf(n) === i).sort((a, b) => a - b);
     const bad: string[] = [];
-    walk(EXHIBITS, (b, p) => { if (String(nums(b.en)) !== String(nums(b.zh))) bad.push(`${p}: ${nums(b.en)} / ${nums(b.zh)}`); });
+    walk({ EXHIBITS, STORIES }, (b, p) => { if (String(nums(b.en)) !== String(nums(b.zh))) bad.push(`${p}: ${nums(b.en)} / ${nums(b.zh)}`); });
     expect(bad).toEqual([]);
   });
   it('gives a reading for every kanji a child will meet', () => {
@@ -76,7 +77,8 @@ describe('Japanese text', () => {
     for (const e of Object.values(EXHIBITS)) walk({ name: e.name, q: e.question, t: e.teaser, guide: e.guide, inq: e.inquiries, ideas: e.ideas, ch: e.challenges }, (b, p) => {
       if (/\p{Script=Han}/u.test(reading(b.ja))) missing.push(`${p}: ${reading(b.ja)}`);
     });
+    walk(STORIES, (b, p) => { if (/\p{Script=Han}/u.test(reading(b.ja))) missing.push(`${p}: ${reading(b.ja)}`); });
     expect(missing).toEqual([]);
   });
-  it('markup is well formed', () => { walk(EXHIBITS, (b, p) => expect(plainText(b.ja), p).not.toMatch(/[{}|]/)); });
+  it('markup is well formed', () => { walk({ EXHIBITS, STORIES }, (b, p) => expect(plainText(b.ja), p).not.toMatch(/[{}|]/)); });
 });

@@ -215,6 +215,18 @@ test('Chinese: chosen by browser language or link, complete on every page, and u
   await en.close();
 });
 
+test('step-by-step explanation: walk through to the formula in every room', async ({ page }) => {
+  for (const r of ['chaos', 'information', 'exploration']) {
+    await page.goto('about:blank'); await open(page, `#/${r}/understand`);
+    const card = page.locator('.story'), seen = new Set<string>();
+    for (let i = 0; i < 5; i++) { seen.add((await card.locator('h3').textContent())!); if (i < 4) await b(page, 'Next step').click(); }
+    expect(seen.size).toBe(5);
+    await expect(card.locator('.katex').first()).toBeVisible();
+    await b(page, 'From the beginning').click();
+    await expect(card.locator('.fig, .say').first()).toBeVisible();
+  }
+});
+
 test('reduced motion starts paused', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '#/chaos/play');

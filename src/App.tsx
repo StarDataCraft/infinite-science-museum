@@ -10,6 +10,7 @@ import { load, merge, MODES, newId, parseNotebook, save, type Entry, type Mode, 
 import { Ctx, L, LANGS, LOCALE, Speak, T, useT, type AppCtx, type Lang, type RoomProps } from './ui/core';
 import { Lobby } from './ui/Lobby';
 import { MODE_LABEL, NotebookPage } from './ui/NotebookPage';
+import { Story } from './ui/Story';
 import { Challenges, Ideas, Inquiries, MathNotes, SaveDialog } from './ui/panels';
 
 type Cfg = Record<string, unknown>;
@@ -47,7 +48,7 @@ function Room({ id, mode, config, setConfig, saveEntry }: { id: ExhibitId; mode:
     {mode === 'play' && <div className="guide"><ol>{x.guide.map((g) => <li key={g.en}><T v={g} /></li>)}</ol><Speak lines={x.guide} /></div>}
     <Guard reset={() => setConfig(defaults(SPECS[id]))}>
       <View mode={mode} config={config} patch={patch} setConfig={setConfig} onSave={setDraft} />
-      {mode === 'understand' && <><Inquiries x={x} onSave={setDraft} onOpen={(c) => patch(c)} /><Ideas x={x} /></>}
+      {mode === 'understand' && <><Inquiries x={x} onSave={setDraft} onOpen={(c) => patch(c)} /><Story id={id} /><Ideas x={x} /></>}
       {mode !== 'play' && <Challenges x={x} config={config} />}
       {mode === 'research' && <MathNotes x={x} />}
     </Guard>
