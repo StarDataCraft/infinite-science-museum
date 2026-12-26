@@ -44,8 +44,8 @@ const DOORS: Record<ExhibitId, () => React.ReactNode> = { chaos: ChaosDoor, info
 
 export function Lobby() {
   return <main className="lobby" id="main">
-    <div className="intro"><h1><T v={L('The Infinite Science Museum', 'むげん{科学館|かがくかん}')} /></h1>
-      <p><T v={L('Three rooms are open. Everything inside is running for real, and you may touch all of it.', '3つの{部屋|へや}があいているよ。{中|なか}のものは、ぜんぶ{本当|ほんとう}に{動|うご}いている。どれでも、さわっていいよ。')} /></p></div>
+    <div className="intro"><h1><T v={L('The Infinite Science Museum', 'むげん{科学館|かがくかん}', '无限科学博物馆')} /></h1>
+      <p><T v={L('Three rooms are open. Everything inside is running for real, and you may touch all of it.', '3つの{部屋|へや}があいているよ。{中|なか}のものは、ぜんぶ{本当|ほんとう}に{動|うご}いている。どれでも、さわっていいよ。', '三个展厅已经开放。里面的一切都在真实运行，每一样都可以动手摸。')} /></p></div>
     <div className="doors">{EXHIBIT_IDS.map((id) => { const x = EXHIBITS[id], D = DOORS[id]; return <a key={id} className="door" data-room={id} href={`#/${id}/play`}><span className="opening"><D /></span><span className="plate"><strong><T v={x.name} /></strong><span><T v={x.teaser} /></span></span></a>; })}</div>
   </main>;
 }

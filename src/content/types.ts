@@ -1,8 +1,8 @@
 import type { ExhibitId } from '../engine/record';
 import type { Job } from '../engine/run';
 
-/** Bilingual text. Japanese may carry furigana as {漢字|かんじ}. */
-export interface Bi { en: string; ja: string }
+/** Text in the museum's three languages. Japanese may carry furigana as {漢字|かんじ}; Chinese is simplified. */
+export interface Bi { en: string; ja: string; zh: string }
 
 export type Guess = 'increase' | 'decrease' | 'same' | 'unsure';
 export type Outcome = Exclude<Guess, 'unsure'>;

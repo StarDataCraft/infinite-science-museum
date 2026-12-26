@@ -110,8 +110,8 @@ export function LineChart({ title, series, xLabel, yLabel, height = 260, logX = 
           {series.map((s, i) => { const j = at(s, hi); return j >= 0 && <span key={i}><i style={{ background: s.color }} />{t(s.name)}: {Number.isFinite(s.y[j]) ? nice(s.y[j]) : '–'}{s.half && Number.isFinite(s.half[j]) ? ` ± ${nice(s.half[j])}` : ''}</span>; })}
         </div>}
       </div>
-      <p className="ylab"><T v={L('Vertical axis: ', 'たてじく：')} /><T v={yLabel} />{logY && <T v={L(' (each step up is 10 times more, or a fixed multiple)', '（ひとつ{上|うえ}へ{行|い}くと{何倍|なんばい}にもなる{目|め}もり）')} />}</p>
-      {table && rows.length > 0 && <details className="data"><summary><T v={L('Show as table', '{表|ひょう}で{見|み}る')} /></summary>
+      <p className="ylab"><T v={L('Vertical axis: ', 'たてじく：', '纵轴：')} /><T v={yLabel} />{logY && <T v={L(' (each step up is 10 times more, or a fixed multiple)', '（ひとつ{上|うえ}へ{行|い}くと{何倍|なんばい}にもなる{目|め}もり）', '（每上一格都是 10 倍，或固定的倍数）')} />}</p>
+      {table && rows.length > 0 && <details className="data"><summary><T v={L('Show as table', '{表|ひょう}で{見|み}る', '以表格显示')} /></summary>
         <div className="scroll" tabIndex={0}><table><thead><tr><th>{t(xLabel)}</th>{series.map((s, i) => <th key={i}>{t(s.name)}</th>)}</tr></thead>
           <tbody>{rows.map((x, i) => <tr key={i}><td>{nice(x)}</td>{series.map((s, k) => { const j = at(s, x); return <td key={k}>{j >= 0 && Number.isFinite(s.y[j]) ? nice(s.y[j]) : '–'}</td>; })}</tr>)}</tbody></table></div>
       </details>}

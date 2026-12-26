@@ -51,7 +51,7 @@ Measured numbers are in [validation-results.md](validation-results.md), regenera
 
 ## Tested and untested
 
-Tested: unit, numerical, persistence, export and content tests; user flows in Chromium; automated WCAG 2 A and AA checks on all pages in both languages; no sideways scrolling at 360, 820 and 1440 pixels wide.
+Tested: unit, numerical, persistence, export and content tests; user flows in Chromium; automated WCAG 2 A and AA checks on all pages in all three languages; no sideways scrolling at 360, 820 and 1440 pixels wide.
 
 **Not tested:**
 
@@ -59,5 +59,6 @@ Tested: unit, numerical, persistence, export and content tests; user flows in Ch
 - Spoken guidance as heard (it depends on the voices installed on the device)
 - Screen readers with real users
 - Real visitors, including children
+- Chinese wording and terminology by an independent reader (tests check that every page is fully translated and that Chinese and English quote the same numbers)
 - Japanese wording and furigana by a native reader (a test checks that readings exist, not that they are right)
 - Speed on slow devices, and sessions lasting hours

@@ -1,3 +1,5 @@
 @font-face { font-family: 'Kaisei Tokumin'; font-weight: 700; font-display: swap; src: url('./fonts/display.woff2') format('woff2'); }
 @font-face { font-family: 'Zen Kaku Gothic New'; font-weight: 400; font-display: swap; src: url('./fonts/body.woff2') format('woff2'); }
 @font-face { font-family: 'Zen Kaku Gothic New'; font-weight: 700; font-display: swap; src: url('./fonts/body-bold.woff2') format('woff2'); }
+@font-face { font-family: 'Museum Serif SC'; font-weight: 700; font-display: swap; src: url('./fonts/zh-display.woff2') format('woff2'); }
+@font-face { font-family: 'Museum Sans SC'; font-weight: 400 700; font-display: swap; src: url('./fonts/zh-body.woff2') format('woff2'); }

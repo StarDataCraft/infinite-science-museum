@@ -7,8 +7,16 @@ import { Cancelled, runChunked, type Job } from '../engine/run';
 import type { ExperimentRecord } from '../engine/record';
 import type { Entry, Mode, Prediction } from '../notebook/store';
 
-export type Lang = 'en' | 'ja';
-export const L = (en: string, ja: string): Bi => ({ en, ja });
+export const LANGS = ['zh', 'en', 'ja'] as const;
+export type Lang = (typeof LANGS)[number];
+/** Values for the HTML lang attribute, dates and speech. */
+export const LOCALE: Record<Lang, string> = { zh: 'zh-CN', en: 'en-GB', ja: 'ja-JP' };
+export const L = (en: string, ja: string, zh: string): Bi => ({ en, ja, zh });
+/** Sentence end, so that no language borrows another's punctuation. */
+export const STOP = L('. ', '。', '。');
+export const OPEN = L(' “', '「', '“'), CLOSE = L('”', '」', '”'), GAP = L(' ', '', '');
+/** Canvas text uses the same fonts as the page, whatever the language. */
+export const canvasFont = (px: number) => `${px}px ${getComputedStyle(document.documentElement).getPropertyValue('--body') || 'sans-serif'}`;
 
 export interface AppCtx {
   lang: Lang;
@@ -21,10 +29,10 @@ export const useApp = () => useContext(Ctx);
 /** Plain string for attributes: no furigana markup. */
 export const useT = () => { const { lang } = useApp(); return useCallback((b: Bi) => plainText(b[lang]), [lang]); };
 
-/** Bilingual text with furigana. */
+/** Text in the visitor's language, with furigana in Japanese. */
 export function T({ v }: { v: Bi }) {
   const { lang } = useApp();
-  if (lang === 'en') return <>{v.en}</>;
+  if (lang !== 'ja') return <>{v[lang]}</>;
   return <>{parseRuby(v.ja).map((p, i) => typeof p === 'string' ? p : <ruby key={i}>{p.base}<rp>(</rp><rt>{p.kana}</rt><rp>)</rp></ruby>)}</>;
 }
 
@@ -51,7 +59,7 @@ export function Slider({ label, spec, value, onChange, format, exact, hint }: {
       <div className="field-top">
         <span><T v={label} /></span>
         {exact
-          ? <input className="num" type="text" inputMode="decimal" aria-label={`${t(label)}, ${t(L('exact value', '{値|あたい}'))}`} value={draft ?? String(value)}
+          ? <input className="num" type="text" inputMode="decimal" aria-label={`${t(label)}, ${t(L('exact value', '{値|あたい}', '精确值'))}`} value={draft ?? String(value)}
               onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} />
           : <b className="val">{shown}</b>}
       </div>
@@ -136,7 +144,7 @@ export function useJob() {
 }
 export function RunButton({ job, onClick, children }: { job: ReturnType<typeof useJob>; onClick(): void; children: ReactNode }) {
   return job.busy
-    ? <button type="button" className="primary running" onClick={job.cancel} style={{ '--p': `${(job.progress ?? 0) * 100}%` } as React.CSSProperties}><T v={L('Stop', 'やめる')} /> · {Math.round((job.progress ?? 0) * 100)}%</button>
+    ? <button type="button" className="primary running" onClick={job.cancel} style={{ '--p': `${(job.progress ?? 0) * 100}%` } as React.CSSProperties}><T v={L('Stop', 'やめる', '停止')} /> · {Math.round((job.progress ?? 0) * 100)}%</button>
     : <button type="button" className="primary" onClick={onClick}>{children}</button>;
 }
 
@@ -150,8 +158,8 @@ export function Speak({ lines }: { lines: Bi[] }) {
     synth.cancel();
     if (on) { setOn(false); return; }
     // Spoken Japanese uses the furigana, so no reading is ever guessed.
-    const u = new SpeechSynthesisUtterance(lines.map((l) => (lang === 'ja' ? reading(l.ja) : l.en)).join(' '));
-    u.lang = lang === 'ja' ? 'ja-JP' : 'en-US';
+    const u = new SpeechSynthesisUtterance(lines.map((l) => (lang === 'ja' ? reading(l.ja) : l[lang])).join(' '));
+    u.lang = lang === 'en' ? 'en-US' : LOCALE[lang];
     u.rate = 0.95;
     u.onend = u.onerror = () => setOn(false);
     setOn(true);
@@ -162,7 +170,7 @@ export function Speak({ lines }: { lines: Bi[] }) {
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />{on ? <path d="M16 9.5l5 5m0-5l-5 5" /> : <path d="M15.5 9a4.2 4.2 0 010 6M18.3 6.5a8 8 0 010 11" />}
       </svg>
-      <span><T v={on ? L('Stop', 'とめる') : L('Listen', '{聞|き}く')} /></span>
+      <span><T v={on ? L('Stop', 'とめる', '停止') : L('Listen', '{聞|き}く', '朗读')} /></span>
     </button>
   );
 }

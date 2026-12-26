@@ -1,6 +1,6 @@
 # The Infinite Science Museum
 
-A browser museum of living mathematical worlds. Three rooms, each with Play, Understand and Research modes, in English and Japanese (with furigana).
+A browser museum of living mathematical worlds. Three rooms, each with Play, Understand and Research modes, in Chinese, English and Japanese (with furigana). The museum opens in the browser's language; add `?lang=zh`, `?lang=en` or `?lang=ja` to a link to choose one.
 
 | Room | Question | Computation |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ To use a browser that is already installed: `CHROMIUM=/path/to/chrome npm run te
 | --- | --- |
 | `src/models` | Simulations only. No interface code |
 | `src/engine` | Random numbers, portable sine/cosine, statistics, parameters, cancellable jobs, records and export |
-| `src/content` | Bilingual text, prediction cards, challenges, mathematics |
+| `src/content` | Text in three languages, prediction cards, challenges, mathematics |
 | `src/exhibits` | One view per room |
 | `src/notebook` | Notebook storage, import, export, comparison |
 | `src/ui` | Shared controls, charts, panels, entrance |

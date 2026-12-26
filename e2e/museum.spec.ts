@@ -190,6 +190,31 @@ test('Japanese: a child can switch language; furigana appears; the choice is rem
   await expect(page.locator('.guide')).not.toContainText('|');
 });
 
+test('Chinese: chosen by browser language or link, complete on every page, and used in results', async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: 'zh-CN' }), page = await ctx.newPage(), left: string[] = [];
+  await open(page);
+  await expect(page.locator('h1')).toHaveText('无限科学博物馆');
+  for (const h of PAGES) {
+    await page.goto('about:blank'); await open(page, h); await page.waitForTimeout(150);
+    // Kana, or a whole English sentence, would mean a missed translation. References stay in their own language.
+    left.push(...await page.evaluate((where) => {
+      const out: string[] = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const n = w.currentNode, s = n.textContent!.trim(); if (!s || n.parentElement!.closest('.katex, .lang, .refs, script, style, noscript, textarea, code')) continue; if (/[\u3040-\u30ff]/.test(s) || /[A-Za-z]{3,} [A-Za-z]{2,} [A-Za-z]{2,}/.test(s)) out.push(`${where}: ${s.slice(0, 60)}`); }
+      for (const e of document.querySelectorAll('[aria-label]')) { const s = e.getAttribute('aria-label')!; if (!e.closest('.lang') && !/[\u4e00-\u9fff]/.test(s) && /[A-Za-z]{3,}/.test(s)) out.push(`${where} aria: ${s}`); }
+      return out;
+    }, h));
+  }
+  expect(left).toEqual([]);
+  await page.goto('about:blank'); await open(page, '#/chaos/understand');
+  const card = page.locator('.inquiry').nth(1);
+  await card.getByRole('button', { name: '减少' }).click();
+  await expect(card.locator('.verdict')).toHaveText('你预测“减少”。结果基本没变。意外！有用的正是这些意外。');
+  await ctx.close();
+  const en = await browser.newContext({ locale: 'en-US' }), p2 = await en.newPage();
+  await p2.goto(`${url}?lang=zh#/`); await expect(p2.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await en.close();
+});
+
 test('reduced motion starts paused', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '#/chaos/play');
@@ -204,8 +229,8 @@ test('without browser storage the museum still works and says so', async ({ page
 });
 
 const PAGES = ['#/', '#/notebook', ...['chaos', 'information', 'exploration'].flatMap((r) => ['play', 'understand', 'research'].map((m) => `#/${r}/${m}`))];
-for (const lang of ['en', 'ja']) test(`accessibility (axe, WCAG 2 A and AA) on every page: ${lang}`, async ({ browser }) => {
-  const ctx = await browser.newContext({ locale: lang === 'ja' ? 'ja-JP' : 'en-US', reducedMotion: 'reduce' }), page = await ctx.newPage(), bad: string[] = [];
+for (const lang of ['en', 'ja', 'zh']) test(`accessibility (axe, WCAG 2 A and AA) on every page: ${lang}`, async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: { en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[lang], reducedMotion: 'reduce' }), page = await ctx.newPage(), bad: string[] = [];
   for (const h of PAGES) {
     await page.goto('about:blank'); await open(page, h); await page.waitForTimeout(200);
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -214,8 +239,8 @@ for (const lang of ['en', 'ja']) test(`accessibility (axe, WCAG 2 A and AA) on e
   await ctx.close(); expect(bad).toEqual([]);
 });
 
-for (const [name, width, height] of [['phone', 360, 740], ['tablet', 820, 1100], ['desktop', 1440, 900]] as const) test(`no sideways scrolling: ${name}`, async ({ browser }) => {
-  const ctx = await browser.newContext({ viewport: { width, height }, locale: 'ja-JP' }), page = await ctx.newPage(), bad: string[] = [];
+for (const lang of ['ja-JP', 'zh-CN', 'en-US']) for (const [name, width, height] of [['phone', 360, 740], ['tablet', 820, 1100], ['desktop', 1440, 900]] as const) test(`no sideways scrolling: ${name}, ${lang}`, async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width, height }, locale: lang }), page = await ctx.newPage(), bad: string[] = [];
   for (const h of PAGES) { await page.goto('about:blank'); await open(page, h); await page.waitForTimeout(150); const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); if (o > 0) bad.push(`${h}: ${o}px`); }
   await ctx.close(); expect(bad).toEqual([]);
 });
